@@ -1,0 +1,4 @@
+.DS_Store
+# Photos originales (seules les versions optimisées de images/ sont publiées)
+media/*.JPG
+media/*.jpg

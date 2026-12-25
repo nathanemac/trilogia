@@ -41,11 +41,6 @@ function setupContactForm() {
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    if (form.action.endsWith("VOTRE_ID")) {
-      status.textContent = "Le formulaire sera bientôt activé.";
-      return;
-    }
-
     button.disabled = true;
     status.textContent = "Envoi en cours…";
     try {
@@ -64,6 +59,13 @@ function setupContactForm() {
     }
   });
 }
+
+// Un seul morceau à la fois ("play" ne remonte pas, d'où la phase de capture)
+document.addEventListener("play", (event) => {
+  for (const audio of document.querySelectorAll("audio")) {
+    if (audio !== event.target) audio.pause();
+  }
+}, true);
 
 document.getElementById("year").textContent = new Date().getFullYear();
 renderConcerts();

@@ -13,28 +13,60 @@
   <header class="topbar">
     <a class="logo" href="#accueil">Trilogia</a>
     <nav aria-label="Navigation principale">
-      <a href="#groupe">Le groupe</a>
-      <a href="#concerts">Concerts</a>
-      <a href="#photos">Photos</a>
       <a href="#ecouter">Écouter</a>
+      <a href="#concerts">Concerts</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
 
   <main>
     <section id="accueil" class="hero">
-      <p class="eyebrow">Groupe de musique</p>
-      <h1>Trilogia</h1>
-      <p class="tagline">Une phrase qui décrit la musique du groupe.</p>
-      <div class="actions">
-        <a class="button" href="#ecouter">Écouter</a>
-        <a class="button button-ghost" href="#contact">Nous contacter</a>
+      <div>
+        <p class="eyebrow">Violon · Guitare · Saxophone</p>
+        <h1>Trilogia</h1>
+        <p class="tagline">Entre tradition et improvisation</p>
+        <div class="actions">
+          <a class="button" href="#ecouter">Écouter</a>
+          <a class="button button-ghost" href="#contact">Nous contacter</a>
+        </div>
       </div>
+      <img src="images/trilogia.jpg" width="1263" height="1600"
+        alt="Les mains de trois musiciens sur un violon, une guitare et un saxophone soprano">
     </section>
 
+    <!-- Sections à réactiver quand le contenu sera prêt (penser au lien dans le menu) :
     <section id="groupe">
       <h2>Le groupe</h2>
-      <p class="lead">Présentation du groupe à venir : son histoire, son répertoire et les musiciens qui le composent.</p>
+      <p class="lead">Présentation du groupe.</p>
+    </section>
+
+    <section id="photos">
+      <h2>Photos</h2>
+      <div class="gallery">
+        <img src="images/photo1.jpg" alt="Description" loading="lazy">
+      </div>
+    </section>
+    -->
+
+    <section id="ecouter">
+      <h2>Écouter</h2>
+      <ul class="tracks">
+        <li>
+          <h3>À tort ou à raison</h3>
+          <audio controls preload="none" src="media/a-tort-ou-a-raison.mp3"></audio>
+        </li>
+        <li>
+          <h3>N'i a gaire + Roly gentle</h3>
+          <audio controls preload="none" src="media/ni-a-gaire-roly-gentle.mp3"></audio>
+        </li>
+        <li>
+          <h3>Mazurk'à Romain + Bourrée à Fred</h3>
+          <audio controls preload="none" src="media/mazurka-a-romain-bourree-a-fred.mp3"></audio>
+        </li>
+      </ul>
+      <!-- Vidéo YouTube :
+      <iframe class="video" src="https://www.youtube-nocookie.com/embed/ID_VIDEO" title="Trilogia en concert" loading="lazy" allowfullscreen></iframe>
+      -->
     </section>
 
     <section id="concerts">
@@ -44,42 +76,10 @@
       <noscript><p class="muted">Activez JavaScript pour voir les dates.</p></noscript>
     </section>
 
-    <section id="photos">
-      <h2>Photos</h2>
-      <!-- Remplacer chaque bloc par : <img src="images/photo1.jpg" alt="Description" loading="lazy"> -->
-      <div class="gallery">
-        <div class="placeholder">Photo</div>
-        <div class="placeholder">Photo</div>
-        <div class="placeholder">Photo</div>
-        <div class="placeholder">Photo</div>
-        <div class="placeholder">Photo</div>
-        <div class="placeholder">Photo</div>
-      </div>
-    </section>
-
-    <section id="ecouter">
-      <h2>Écouter &amp; voir</h2>
-      <div class="media">
-        <article>
-          <h3>Extrait audio</h3>
-          <!-- Remplacer par : <audio controls preload="none" src="media/extrait1.mp3"></audio> -->
-          <div class="placeholder placeholder-audio">Extrait bientôt disponible</div>
-        </article>
-        <article>
-          <h3>Vidéo</h3>
-          <!-- Remplacer par :
-          <iframe src="https://www.youtube-nocookie.com/embed/ID_VIDEO" title="Trilogia en concert" loading="lazy" allowfullscreen></iframe>
-          -->
-          <div class="placeholder placeholder-video">Vidéo bientôt disponible</div>
-        </article>
-      </div>
-    </section>
-
     <section id="contact">
       <h2>Contact</h2>
       <p class="lead">Pour une date, une question ou un mot gentil.</p>
-      <!-- Remplacer VOTRE_ID par l'identifiant du formulaire Formspree -->
-      <form id="contact-form" action="https://formspree.io/f/VOTRE_ID" method="post">
+      <form id="contact-form" action="https://formspree.io/f/moewydad" method="post">
         <label>Nom
           <input type="text" name="nom" autocomplete="name" required>
         </label>
