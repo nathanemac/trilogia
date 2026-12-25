@@ -135,7 +135,12 @@ h3 { margin: 0 0 .75rem; font-size: 1.25rem; }
 .musiciens { text-align: center; margin: 0 auto 2rem; }
 #groupe > p, #biographies article { max-width: 58rem; margin-inline: auto; }
 #biographies article + article { margin-top: 2.5rem; }
-#biographies article .muted { text-align: start; }
+#biographies article { display: flow-root; }
+.bio-portrait { display: block; width: min(100%, 16rem); height: auto; margin: 0 auto 1rem; }
+@media (min-width: 44rem) {
+  .bio-portrait { float: left; margin: 0 1.5rem .75rem 0; }
+  .bio-portrait-right { float: right; margin: 0 0 .75rem 1.5rem; }
+}
 .video-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
 .video-list li { display: grid; place-items: center; aspect-ratio: 16 / 9; border: 1px solid var(--line); color: var(--muted); }
 .video-list iframe { width: 100%; height: 100%; border: 0; }
