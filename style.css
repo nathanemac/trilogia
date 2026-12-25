@@ -1,0 +1,145 @@
+:root {
+  --bg: #faf7f2;
+  --surface: #fff;
+  --text: #221f1c;
+  --muted: #736b62;
+  --accent: #a4472f;
+  --line: #e8e0d5;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 1.0625rem/1.65 var(--sans);
+}
+
+h1, h2, h3, .logo { font-family: var(--serif); font-weight: 400; }
+
+a { color: inherit; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1.5rem;
+  padding: .9rem clamp(1.25rem, 5vw, 3rem);
+  background: rgb(250 247 242 / .92);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+}
+
+.logo { font-size: 1.4rem; text-decoration: none; }
+
+nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: .95rem; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a:hover { color: var(--accent); }
+
+section {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: clamp(3rem, 8vw, 5.5rem) 1.25rem;
+}
+
+section + section { border-top: 1px solid var(--line); }
+
+h2 { margin: 0 0 1.5rem; font-size: clamp(1.8rem, 4vw, 2.4rem); text-align: center; }
+h3 { margin: 0 0 .75rem; font-size: 1.25rem; }
+
+.hero { min-height: 70vh; display: grid; place-content: center; text-align: center; }
+.hero h1 { margin: 0; font-size: clamp(3.5rem, 14vw, 7.5rem); line-height: 1.05; letter-spacing: .02em; }
+.eyebrow { margin: 0; color: var(--accent); font-size: .85rem; letter-spacing: .25em; text-transform: uppercase; }
+.tagline { color: var(--muted); font-size: 1.2rem; }
+
+.lead { max-width: 38rem; margin: 0 auto 2rem; text-align: center; }
+.muted { color: var(--muted); text-align: center; }
+
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 1rem; }
+
+.button {
+  display: inline-block;
+  padding: .7rem 1.6rem;
+  background: var(--accent);
+  color: #fff;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover { filter: brightness(1.1); }
+.button:disabled { opacity: .6; cursor: wait; }
+.button-ghost { background: transparent; color: var(--accent); }
+
+.concerts { max-width: 42rem; margin: 0 auto; padding: 0; list-style: none; }
+.concerts li {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.date { text-align: center; line-height: 1.1; }
+.date strong { display: block; font: 2rem var(--serif); color: var(--accent); }
+.date span { font-size: .8rem; text-transform: uppercase; color: var(--muted); }
+.concerts p { margin: 0; }
+.concerts .details { color: var(--muted); font-size: .95rem; }
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+}
+.gallery img, .gallery .placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: .6rem;
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #efe7dc, #e3d6c6);
+  color: var(--muted);
+  border-radius: .6rem;
+}
+
+.media { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 2rem; }
+.media audio { width: 100%; }
+.media iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: .6rem; }
+.placeholder-audio { height: 5rem; }
+.placeholder-video { aspect-ratio: 16 / 9; }
+
+form { max-width: 32rem; margin: 0 auto; display: grid; gap: 1rem; }
+label { display: grid; gap: .35rem; font-size: .95rem; }
+input, textarea {
+  width: 100%;
+  padding: .7rem .85rem;
+  background: var(--surface);
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  font: inherit;
+}
+textarea { resize: vertical; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+form .button { justify-self: center; }
+.honeypot { position: absolute; left: -9999px; }
+
+footer { padding: 2rem 1rem; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: .9rem; }

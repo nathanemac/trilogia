@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trilogia</title>
+  <meta name="description" content="Trilogia : concerts, photos, extraits et contact.">
+  <!-- À supprimer quand le contenu définitif est en ligne, pour apparaître dans Google -->
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#accueil">Trilogia</a>
+    <nav aria-label="Navigation principale">
+      <a href="#groupe">Le groupe</a>
+      <a href="#concerts">Concerts</a>
+      <a href="#photos">Photos</a>
+      <a href="#ecouter">Écouter</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="accueil" class="hero">
+      <p class="eyebrow">Groupe de musique</p>
+      <h1>Trilogia</h1>
+      <p class="tagline">Une phrase qui décrit la musique du groupe.</p>
+      <div class="actions">
+        <a class="button" href="#ecouter">Écouter</a>
+        <a class="button button-ghost" href="#contact">Nous contacter</a>
+      </div>
+    </section>
+
+    <section id="groupe">
+      <h2>Le groupe</h2>
+      <p class="lead">Présentation du groupe à venir : son histoire, son répertoire et les musiciens qui le composent.</p>
+    </section>
+
+    <section id="concerts">
+      <h2>Concerts</h2>
+      <ul id="concert-list" class="concerts"></ul>
+      <p id="no-concert" class="muted" hidden>Les prochaines dates seront bientôt annoncées.</p>
+      <noscript><p class="muted">Activez JavaScript pour voir les dates.</p></noscript>
+    </section>
+
+    <section id="photos">
+      <h2>Photos</h2>
+      <!-- Remplacer chaque bloc par : <img src="images/photo1.jpg" alt="Description" loading="lazy"> -->
+      <div class="gallery">
+        <div class="placeholder">Photo</div>
+        <div class="placeholder">Photo</div>
+        <div class="placeholder">Photo</div>
+        <div class="placeholder">Photo</div>
+        <div class="placeholder">Photo</div>
+        <div class="placeholder">Photo</div>
+      </div>
+    </section>
+
+    <section id="ecouter">
+      <h2>Écouter &amp; voir</h2>
+      <div class="media">
+        <article>
+          <h3>Extrait audio</h3>
+          <!-- Remplacer par : <audio controls preload="none" src="media/extrait1.mp3"></audio> -->
+          <div class="placeholder placeholder-audio">Extrait bientôt disponible</div>
+        </article>
+        <article>
+          <h3>Vidéo</h3>
+          <!-- Remplacer par :
+          <iframe src="https://www.youtube-nocookie.com/embed/ID_VIDEO" title="Trilogia en concert" loading="lazy" allowfullscreen></iframe>
+          -->
+          <div class="placeholder placeholder-video">Vidéo bientôt disponible</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p class="lead">Pour une date, une question ou un mot gentil.</p>
+      <!-- Remplacer VOTRE_ID par l'identifiant du formulaire Formspree -->
+      <form id="contact-form" action="https://formspree.io/f/VOTRE_ID" method="post">
+        <label>Nom
+          <input type="text" name="nom" autocomplete="name" required>
+        </label>
+        <label>Email
+          <input type="email" name="email" autocomplete="email" required>
+        </label>
+        <label>Message
+          <textarea name="message" rows="5" required></textarea>
+        </label>
+        <input type="hidden" name="_subject" value="Trilogia - Nouveau message">
+        <input type="text" name="_gotcha" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="button" type="submit">Envoyer</button>
+        <p id="form-status" class="muted" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> Trilogia</footer>
+
+  <script src="concerts.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
