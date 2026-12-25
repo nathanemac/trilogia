@@ -122,7 +122,15 @@ h3 { margin: 0 0 .75rem; font-size: 1.25rem; }
 .tracks { max-width: 36rem; margin: 0 auto; padding: 0; list-style: none; display: grid; gap: 1.75rem; }
 .tracks h3 { margin-bottom: .5rem; }
 .tracks audio { width: 100%; }
-.video { width: 100%; aspect-ratio: 16 / 9; margin-top: 2rem; border: 0; border-radius: .6rem; }
+.musiciens, .video-list { list-style: none; padding: 0; }
+.musiciens { text-align: center; margin: 0 auto 2rem; }
+#groupe > p, #biographies article { max-width: 65ch; margin-inline: auto; }
+#biographies article + article { margin-top: 2.5rem; }
+#biographies article .muted { text-align: start; }
+.video-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
+.video-list li { display: grid; place-items: center; aspect-ratio: 16 / 9; border: 1px solid var(--line); color: var(--muted); }
+.video-list iframe { width: 100%; height: 100%; border: 0; }
+#contact > p { text-align: center; }
 
 form { max-width: 32rem; margin: 0 auto; display: grid; gap: 1rem; }
 label { display: grid; gap: .35rem; font-size: .95rem; }

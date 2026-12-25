@@ -49,11 +49,16 @@ function setupContactForm() {
         body: new FormData(form),
         headers: { Accept: "application/json" },
       });
-      if (!response.ok) throw new Error(response.statusText);
+      if (!response.ok) {
+        const details = await response.json().catch(() => null);
+        const reason = details?.errors?.map(error => error.message).filter(Boolean).join(" ") || details?.error;
+        status.textContent = `Formspree a refusé l’envoi (${response.status}). ${reason || "Merci de réessayer plus tard."}`;
+        return;
+      }
       form.reset();
-      status.textContent = "Merci, votre message a bien été envoyé.";
+      status.textContent = "Merci, votre message a été transmis au service de contact.";
     } catch {
-      status.textContent = "L'envoi a échoué. Merci de réessayer dans un instant.";
+      status.textContent = "Impossible de confirmer l’envoi auprès de Formspree. Votre texte est conservé pour réessayer.";
     } finally {
       button.disabled = false;
     }
