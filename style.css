@@ -136,9 +136,12 @@ h3 { margin: 0 0 .75rem; font-size: 1.25rem; }
 #groupe > p, #biographies article { max-width: 58rem; margin-inline: auto; }
 #biographies article + article { margin-top: 2.5rem; }
 #biographies article { display: flow-root; }
-.bio-portrait { display: block; width: min(100%, 16rem); height: auto; margin: 0 auto 1rem; }
+.bio-portrait { display: block; width: min(100%, 16rem); height: auto; margin: 0 auto 1rem; border-radius: .75rem; }
 @media (min-width: 44rem) {
-  .bio-portrait { float: left; margin: 0 1.5rem .75rem 0; }
+  #biographies .bio-portrait-left { display: grid; grid-template-columns: 16rem 1fr; column-gap: 1.5rem; align-items: start; }
+  .bio-portrait-left > :not(img) { grid-column: 2; }
+  .bio-portrait-left > img { grid-column: 1; grid-row: 1 / span 3; margin: 0; }
+  .bio-portrait-left > p { margin: 0 0 1em; }
   .bio-portrait-right { float: right; margin: 0 0 .75rem 1.5rem; }
 }
 .video-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
